@@ -1,0 +1,188 @@
+prefix: "<gray>⎰ <gold>LwDuel</gold> <gray>⎱</gray> "
+
+countdown-seconds: 5
+challenge-expire-seconds: 60
+
+# Оповещать всех игроков о постановке в очередь
+queue-broadcast:
+  enabled: true
+
+# Куда телепортировать игроков после окончания дуэли:
+#   return — туда, откуда игрок пришёл на дуэль
+#   exit   — на точку выхода, задаётся командой /duel admin setexit
+post-duel:
+  mode: return
+  exit:
+    world: ""
+
+elo:
+  starting: 1000
+  k-factor: 32
+  minimum: 0
+
+duel-bans:
+  default-minutes: 60
+
+death-messages:
+  - "<gray><victim></gray> <red>погиб от руки</red> <white><killer></white>."
+  - "<white><killer></white> <red>оказался сильнее</red> <gray><victim></gray>."
+  - "<gray><victim></gray> <red>пал в дуэли против</red> <white><killer></white>."
+
+gui:
+  filler-material: "GRAY_STAINED_GLASS_PANE"
+
+arenas: {}
+
+messages:
+  no-permission: "<red>● Недостаточно прав для выполнения команды.</red>"
+  player-only: "<red>● Эта команда доступна только игрокам.</red>"
+  unknown-subcommand: "<red>● Неизвестная подкоманда. Используйте <white>/duel</white>.</red>"
+  usage: "<gray>● Использование: <white><usage></white></gray>"
+  commands-blocked: "<red>● Во время дуэли разрешена только команда <white>/duel leave</white>.</red>"
+  player-not-found: "<red>● Игрок <white><player></white> не найден.</red>"
+  not-in-duel: "<red>● Вы не участвуете в дуэли и не стоите в очереди.</red>"
+  already-in-duel: "<red>● Вы уже участвуете в дуэли.</red>"
+
+  arena-not-found: "<red>● Арена <white><arena></white> не найдена.</red>"
+  arena-exists: "<red>● Арена с названием <white><arena></white> уже существует.</red>"
+  arena-created: "<green>● Арена <gold><arena></gold> создана в мире <white><world></white>. Установите обе точки спавна.</green>"
+  arena-world-set: "<green>● Арена <gold><arena></gold> теперь в мире <white><world></white>.</green>"
+  arena-world-invalid: "<red>● Мир <white><world></white> не найден.</red>"
+  arena-world-spawn-warning: "<yellow>● Точки спавна этой арены стоят в другом мире. Переставь их в мире <white><world></white>: <white>/duel admin setspawn <arena> 1</white> и <white>2</white>.</yellow>"
+  arena-world-mismatch: "<red>● Арена <gold><arena></gold> находится в мире <white><world></white>. Перейди туда: <white>/duel admin tp <arena></white>.</red>"
+  arena-tp-self: "<green>● Телепорт на арену <gold><arena></gold> (мир <white><world></white>).</green>"
+  arena-tp-no-spawn: "<yellow>● У арены <gold><arena></gold> нет точек спавна — телепорт в спавн мира <white><world></white>.</yellow>"
+  arena-deleted: "<green>● Арена <gold><arena></gold> полностью удалена.</green>"
+  arena-invalid-name: "<red>● Недопустимое название арены. Используйте буквы, цифры, дефис и подчёркивание, не более 32 символов.</red>"
+  arena-not-configured: "<red>● Арена <gold><arena></gold> настроена не полностью.</red>"
+  arena-busy: "<red>● Арена <gold><arena></gold> сейчас занята.</red>"
+  arena-spawn-set: "<green>● Точка спавна <white><spawn></white> для арены <gold><arena></gold> установлена.</green>"
+  arena-invalid-spawn: "<red>● Укажите точку спавна <white>1</white> или <white>2</white>.</red>"
+  arena-not-in-battle: "<red>● На арене <gold><arena></gold> сейчас нет активного боя.</red>"
+  arena-stopped: "<green>● Бой на арене <gold><arena></gold> принудительно остановлен.</green>"
+
+  admin-list-header: "<gold>Арены LwDuel:</gold>"
+  admin-list-entry: "<gray>● <white><arena></white> <dark_gray>|</dark_gray> <aqua><world></aqua> <dark_gray>|</dark_gray> <yellow><configured></yellow> <dark_gray>|</dark_gray> <green><state></green></gray>"
+  admin-list-empty: "<gray>● Арены пока не созданы.</gray>"
+  admin-status-configured: "Настроена"
+  admin-status-not-configured: "Не настроена"
+  admin-status-free: "Свободна"
+  admin-status-busy: "Идет бой"
+
+  scoreboard-title: "<gold>Дуэль</gold>"
+  scoreboard-countdown: "<gray>До боя: <yellow><seconds></yellow></gray>"
+  scoreboard-time: "<gray>Время: <white><time></white></gray>"
+  scoreboard-paused: "<red>Дуэль на паузе</red>"
+  scoreboard-health-self: "<green>Вы:</green> <red>❤</red> <white><health></white>"
+  scoreboard-health-opponent: "<gray><player>:</gray> <red>❤</red> <white><health></white></gray>"
+  scoreboard-score: "<gray>Счёт: <white><first></white> : <white><second></white></gray>"
+  bossbar-countdown: "<yellow>До боя: <white><seconds></white></yellow>"
+  bossbar-paused: "<red>Дуэль на паузе</red>"
+
+  gui-title: "<dark_gray>Дуэли <dark_gray>|</dark_gray> <gold>Выбор арены</gold></dark_gray>"
+  gui-arena-name: "<gold><arena></gold>"
+  gui-unconfigured-name: "<red><arena></red>"
+  gui-busy-name: "<red><arena></red>"
+  gui-lore-name: "<gray>Название: <white><arena></white></gray>"
+  gui-lore-world: "<gray>Мир: <white><world></white></gray>"
+  gui-lore-status-free: "<gray>Статус: <green>Свободна</green></gray>"
+  gui-lore-status-busy: "<gray>Статус: <red>Идет бой</red></gray>"
+  gui-lore-configured: "<gray>Состояние: <green>Настроена</green></gray>"
+  gui-lore-not-configured: "<gray>Состояние: <red>Не настроена</red></gray>"
+  gui-lore-click: "<yellow>Нажмите, чтобы встать в очередь</yellow>"
+  gui-lore-unavailable: "<dark_gray>Недоступна</dark_gray>"
+  gui-empty-name: "<red>Арены не найдены</red>"
+  gui-empty-lore: "<gray>Администратор ещё не создал ни одной арены.</gray>"
+
+  queue-joined: "<green>● Вы встали в очередь на арену <gold><arena></gold>. Ожидайте соперника.</green>"
+  queue-broadcast-join: "<gray>● <white><player></white> встал в очередь на арену <gold><arena></gold>. <click:run_command:'/duel gui'><hover:show_text:'<gray>Открыть меню арен'><yellow>[встать в очередь]</hover></click>"
+  queue-broadcast-switch: "<gray>● <white><player></white> сменил очередь на арену <gold><arena></gold>."
+  queue-broadcast-leave: "<gray>● <white><player></white> вышел из очереди на арену <gold><arena></gold>."
+  exit-set: "<green>● Точка выхода после дуэли установлена: <white><world> <x> <y> <z></white>. Режим переключён на exit.</green>"
+  exit-cleared: "<yellow>● Точка выхода удалена. После дуэли игроки возвращаются туда, откуда пришли.</yellow>"
+  exit-not-set: "<red>● Точка выхода не задана. Установи: <white>/duel admin setexit</white>.</red>"
+  exit-teleport: "<green>● Телепорт на точку выхода (<white><world></white>).</green>"
+  queue-left: "<yellow>● Вы вышли из очереди на арену <gold><arena></gold>.</yellow>"
+  queue-already: "<yellow>● Вы уже стоите в очереди на эту арену.</yellow>"
+  queue-switched: "<yellow>● Очередь изменена: теперь вы ожидаете соперника на арене <gold><arena></gold>.</yellow>"
+  queue-cleared: "<yellow>● Очередь отменена из-за перезагрузки конфигурации.</yellow>"
+
+  duel-start: "<green>● Дуэль с <white><opponent></white> на арене <gold><arena></gold> начинается!</green>"
+  duel-countdown-title: "<gold><seconds></gold>"
+  duel-countdown-subtitle: "<gray>Приготовьтесь...</gray>"
+  duel-fight-title: "<red><bold>БОЙ!</bold></red>"
+  duel-fight-subtitle: "<gray>Убейте противника</gray>"
+  duel-fight-start: "<red>● Бой начался!</red>"
+  duel-win: "<green>● Вы победили <white><loser></white> и забрали все его вещи и опыт!</green>"
+  duel-lose: "<red>● Вы проиграли <white><winner></white> и потеряли все свои вещи и опыт.</red>"
+  duel-left: "<red>● Вы досрочно покинули дуэль. Вам засчитано поражение.</red>"
+  duel-cancelled: "<yellow>● Дуэль на арене <gold><arena></gold> остановлена администрацией.</yellow>"
+  duel-paused: "<yellow>● Дуэль приостановлена администратором.</yellow>"
+  duel-resumed: "<green>● Дуэль возобновлена.</green>"
+  duel-paused-title: "<yellow><bold>ПАУЗА</bold></yellow>"
+  duel-paused-subtitle: "<gray>Матч приостановлен администратором</gray>"
+  duel-resumed-title: "<green><bold>ПРОДОЛЖЕНИЕ</bold></green>"
+  duel-resumed-subtitle: "<gray>Приготовьтесь продолжать бой</gray>"
+  duel-kicked: "<red>● Администратор удалил вас из дуэли. Вам засчитано поражение.</red>"
+  opponent-left: "<green>● Ваш противник покинул дуэль. Вы победили.</green>"
+  inventory-overflow: "<yellow>● Часть вещей не поместилась в инвентарь и выброшена рядом с вами.</yellow>"
+  teleport-failed: "<red>● Не удалось начать дуэль: телепортация на арену не выполнена.</red>"
+
+  challenge-sent: "<green>● Вызов на дуэль отправлен игроку <white><player></white>.</green>"
+  challenge-received: "<gold>● Игрок <white><player></white> вызывает вас на дуэль!</gold> <gray>Примите: <white>/duel accept <player></white> или отклоните: <white>/duel deny <player></white>.</gray>"
+  challenge-accepted: "<green>● Игрок <white><player></white> принял ваш вызов!</green>"
+  challenge-denied: "<yellow>● Вы отклонили вызов игрока <white><player></white>.</yellow>"
+  challenge-denied-sender: "<red>● Игрок <white><player></white> отклонил ваш вызов.</red>"
+  challenge-none: "<red>● У вас нет активного вызова от этого игрока.</red>"
+  challenge-self: "<red>● Нельзя вызвать самого себя на дуэль.</red>"
+  challenge-expired: "<red>● Вызов на дуэль истёк.</red>"
+  challenge-target-busy: "<red>● Игрок <white><player></white> уже участвует в дуэли.</red>"
+  no-free-arena: "<red>● Нет свободной настроенной арены для начала дуэли.</red>"
+
+  stats-header: "<gold>Статистика игрока <white><player></white>:</gold>"
+  stats-format: "<gray>● Победы: <green><wins></green> <dark_gray>|</dark_gray> Поражения: <red><losses></red></gray>"
+  stats-elo: "<gray>● ELO: <gold><elo></gold></gray>"
+  stats-error: "<red>● Не удалось получить статистику. Попробуйте позже.</red>"
+  elo-win: "<gray>● ELO: <white><old></white> → <green><new></green> <dark_gray>(<delta>)</dark_gray></gray>"
+  elo-lose: "<gray>● ELO: <white><old></white> → <red><new></red> <dark_gray>(<delta>)</dark_gray></gray>"
+
+  reload-success: "<green>● Конфигурация, сообщения и арены успешно перезагружены.</green>"
+  reload-busy: "<red>● Нельзя перезагрузить конфигурацию во время активных дуэлей.</red>"
+  reload-error: "<red>● Ошибка при перезагрузке конфигурации. Проверьте консоль.</red>"
+
+  arena-paused: "<green>● Дуэль на арене <gold><arena></gold> поставлена на паузу.</green>"
+  arena-resumed: "<green>● Дуэль на арене <gold><arena></gold> возобновлена.</green>"
+  arena-already-paused: "<yellow>● Дуэль на арене <gold><arena></gold> уже на паузе.</yellow>"
+  arena-not-paused: "<red>● Дуэль на арене <gold><arena></gold> не находится на паузе.</red>"
+
+  admin-kick-success: "<green>● Игрок <white><player></white> удалён из дуэли.</green>"
+  admin-kick-target: "<red>● Администратор удалил вас из дуэли. Вам засчитано поражение.</red>"
+  admin-kick-not-in-duel: "<red>● Игрок <white><player></white> не участвует в дуэли.</red>"
+
+  admin-ban-success: "<green>● Игрок <white><player></white> забанен в дуэлях на <white><time></white>.</green>"
+  admin-ban-target: "<red>● Вам запрещено участвовать в дуэлях на <white><time></white>.</red>"
+  admin-unban-success: "<green>● Игрок <white><player></white> разбанен в дуэлях.</green>"
+  admin-unban-not-found: "<red>● Игрок <white><player></white> не найден среди забаненных.</red>"
+  duel-banned: "<red>● Доступ к дуэлям заблокирован ещё на <white><time></white>.</red>"
+  challenge-target-banned: "<red>● Игрок <white><player></white> заблокирован в дуэлях.</red>"
+  ban-forever: "навсегда"
+
+  admin-stopall-success: "<green>● Принудительно остановлено дуэлей: <white><count></white>.</green>"
+
+  health-header: "<gold>Состояние LwDuel:</gold>"
+  health-uptime: "<gray>● Аптайм: <white><time></white></gray>"
+  health-arenas: "<gray>● Арены: <white><total></white>, настроено: <white><configured></white>, в бою: <white><busy></white></gray>"
+  health-duels: "<gray>● Активные дуэли: <white><duels></white>, очередь: <white><queues></white></gray>"
+  health-bans: "<gray>● Активные баны дуэлей: <white><bans></white></gray>"
+  health-database: "<gray>● SQLite: <green><status></green></gray>"
+  health-status-online: "доступна"
+  health-status-offline: "недоступна"
+  health-tps: "<gray>● TPS: <white><tps></white></gray>"
+
+  root-usage: "<gray>● Используйте <white>/duel <ник></white>, <white>/duel gui</white>, <white>/duel challenge</white>, <white>/duel accept</white>, <white>/duel deny</white>, <white>/duel leave</white> или <white>/duel stats</white>.</gray>"
+  admin-usage: "<gray>● Использование: <white>/duel admin [createarena|setworld|tp|setexit|exit|setspawn|deletearena|list|stop|stopall|pause|resume|kick|ban|unban|health|reload]</white></gray>"
+  challenge-usage: "<gray>● Использование: <white>/duel challenge [ник]</white></gray>"
+  accept-usage: "<gray>● Использование: <white>/duel accept [ник]</white></gray>"
+  deny-usage: "<gray>● Использование: <white>/duel deny [ник]</white></gray>"
+  stats-usage: "<gray>● Использование: <white>/duel stats [ник]</white></gray>"
+  config-error: "<red>● Не удалось сохранить изменения конфигурации. Проверьте консоль.</red>"

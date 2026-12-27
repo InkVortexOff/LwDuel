@@ -1,0 +1,46 @@
+name: LwDuel
+version: '1.0.0'
+main: ru.decryptovsky.lwduel.LwDuel
+api-version: '1.21'
+author: InkVortexOff
+description: Paper 1.21.4 duel plugin with arenas, queues, GUI and SQLite statistics.
+load: POSTWORLD
+
+commands:
+  duel:
+    description: Управление дуэлями
+    usage: /duel
+    aliases: []
+
+permissions:
+  lwduel.player:
+    description: Базовые права игрока LwDuel
+    default: true
+    children:
+      lwduel.player.gui: true
+      lwduel.player.challenge: true
+      lwduel.player.accept: true
+      lwduel.player.deny: true
+      lwduel.player.leave: true
+      lwduel.player.stats: true
+  lwduel.player.gui:
+    description: Открытие меню выбора арены
+    default: true
+  lwduel.player.challenge:
+    description: Отправка вызова на дуэль
+    default: true
+  lwduel.player.accept:
+    description: Принятие вызова на дуэль
+    default: true
+  lwduel.player.deny:
+    description: Отклонение вызова на дуэль
+    default: true
+  lwduel.player.leave:
+    description: Выход из дуэли или очереди
+    default: true
+  lwduel.player.stats:
+    description: Просмотр статистики дуэлей
+    default: true
+  lwduel.admin:
+    description: Полный доступ к административным командам LwDuel
+    default: op
